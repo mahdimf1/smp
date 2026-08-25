@@ -128,8 +128,6 @@ smp/
 
 **https://github.com/mahdimf1/smp**
 
-سازنده: **mahdimf1**
-
 ---
 
 ## مجوز
