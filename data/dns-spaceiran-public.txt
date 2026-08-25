@@ -1,0 +1,8 @@
+# Extra public resolvers from the spaceiran article (not used for tahrim auto-set)
+# https://spaceiran.com/blog/best-iranian-dns-proxy-list
+1.1.1.1
+1.0.0.1
+8.8.8.8
+8.8.4.4
+209.244.0.3
+209.244.0.4

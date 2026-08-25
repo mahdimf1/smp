@@ -1,0 +1,4 @@
+# Domains used to validate a generic resolver (must answer A/AAAA)
+cloudflare.com
+debian.org
+kernel.org

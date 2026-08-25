@@ -1,0 +1,11 @@
+# Local / runtime
+*.pyc
+__pycache__/
+.DS_Store
+*.bak
+*.swp
+
+# Secrets / local proxy state (never commit)
+/var/
+*.env
+link.txt

@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Server Manager Pro 2.0 — CLI + TUI
+set -euo pipefail
+
+SMP_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+# shellcheck source=/dev/null
+source "${SMP_ROOT}/lib/common.sh"
+source "${SMP_ROOT}/lib/distro.sh"
+source "${SMP_ROOT}/lib/backup.sh"
+source "${SMP_ROOT}/lib/dns.sh"
+source "${SMP_ROOT}/lib/docker.sh"
+source "${SMP_ROOT}/lib/pkg.sh"
+source "${SMP_ROOT}/lib/resources.sh"
+source "${SMP_ROOT}/lib/services.sh"
+source "${SMP_ROOT}/lib/network.sh"
+source "${SMP_ROOT}/lib/logs.sh"
+source "${SMP_ROOT}/lib/proxy.sh"
+source "${SMP_ROOT}/lib/install.sh"
+source "${SMP_ROOT}/lib/ui.sh"
+
+usage() {
+  cat <<'EOF'
+Server Manager Pro 2.0
+
+Usage:
+  smp                          Interactive menu
+  smp resources
+  smp dns show|set-iran|set-tahrim|restore
+  smp pkg update
+  smp docker install|install-offline|ps|mirrors|stop-all|prune
+  smp proxy status|set-link URL|start|stop|restart|logs|docker-on|docker-off|test [URL]
+  smp install|uninstall|install-status
+  smp service start|stop|restart|status|logs NAME
+  smp net ifaces|listen|check|ping HOST|trace HOST
+  smp logs journal|kernel|auth|errors
+  smp backup list
+
+Global flags:
+  --dry-run     Print actions without writing
+  --yes, -y     Skip confirmations
+  --no-color
+EOF
+}
+
+cli_dispatch() {
+  local cmd="${1:-}"
+  shift || true
+  case "$cmd" in
+    ""|menu|tui) tui_main ;;
+    -h|--help|help) usage ;;
+    resources) show_resources ;;
+    dns)
+      case "${1:-}" in
+        show) dns_show ;;
+        set-iran) dns_set_from_file "${SMP_ROOT}/data/dns-iran.txt" ;;
+        set-tahrim) dns_set_from_file "${SMP_ROOT}/data/dns-tahrimshekan.txt" 3 docker ;;
+        restore) dns_restore ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    pkg)
+      [[ "${1:-}" == "update" ]] || { usage; exit 1; }
+      pkg_update
+      ;;
+    docker)
+      case "${1:-}" in
+        install) docker_install ;;
+        install-offline) docker_install_offline ;;
+        ps) docker_menu_list ;;
+        mirrors) docker_setup_mirrors ;;
+        stop-all) docker_safe_stop_all ;;
+        prune) docker_prune_dangling ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    install) smp_install ;;
+    uninstall) smp_uninstall ;;
+    install-status) smp_install_status ;;
+    proxy)
+      case "${1:-}" in
+        status) proxy_status ;;
+        set-link) shift; proxy_set_link "${1:-}" ;;
+        start) proxy_start ;;
+        stop) proxy_stop ;;
+        restart) proxy_restart ;;
+        logs) proxy_logs ;;
+        docker-on) proxy_docker_enable ;;
+        docker-off) proxy_docker_disable ;;
+        test) proxy_test "${2:-https://ghcr.io/v2/}" ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    service)
+      local act="${1:-}" name="${2:-}"
+      case "$act" in
+        start|stop|restart) service_do "$act" "$name" ;;
+        status) systemctl status "$name" --no-pager ;;
+        logs) service_logs "$name" ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    net)
+      case "${1:-}" in
+        ifaces) network_ifaces ;;
+        listen) network_listen ;;
+        check) network_ping_check ;;
+        ping) network_ping_host "${2:-}" ;;
+        trace) network_trace "${2:-}" ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    logs)
+      case "${1:-}" in
+        journal) logs_journal ;;
+        kernel) logs_kernel ;;
+        auth) logs_auth ;;
+        errors) logs_errors ;;
+        *) usage; exit 1 ;;
+      esac
+      ;;
+    backup)
+      [[ "${1:-}" == "list" ]] || { usage; exit 1; }
+      list_backups
+      ;;
+    *)
+      usage
+      exit 1
+      ;;
+  esac
+}
+
+parse_global_flags "$@"
+cli_dispatch "${SMP_ARGS[@]}"

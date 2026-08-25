@@ -1,0 +1,48 @@
+# Combined anti-sanction / SmartDNS resolvers
+# Sources: shecan, 403, radar, begzar, electro, hostiran, pishgaman,
+# dnspro, dynx, shelter, beshkan, shatel, shecan-pro
+# Also listed on https://spaceiran.com/blog/best-iranian-dns-proxy-list
+# (Google/Cloudflare/Level3 omitted here — not dedicated tahrim-shekan.)
+
+# Shecan free
+178.22.122.100
+185.51.200.2
+# Shecan Pro
+178.22.122.101
+185.51.200.1
+# 403.online
+10.202.10.202
+10.202.10.102
+# Radar.game
+10.202.10.10
+10.202.10.11
+# Begzar
+185.55.226.26
+185.55.225.25
+185.55.224.24
+# Electro
+78.157.42.100
+78.157.42.101
+# Hostiran
+172.29.0.100
+172.29.2.100
+# Pishgaman
+5.202.100.100
+5.202.100.101
+# DNSPro
+87.107.110.109
+87.107.110.110
+# DynX anti-sanctions (current + previously published)
+10.139.177.18
+10.139.177.16
+193.24.103.1
+193.24.103.2
+# Shelter (spaceiran)
+94.103.125.157
+94.103.125.158
+# Beshkan (spaceiran)
+181.41.194.177
+181.41.194.186
+# Shatel (spaceiran; often ISP-local)
+85.15.1.14
+85.15.1.15

@@ -1,0 +1,3 @@
+https://mirror.arvancloud.ir/debian
+http://deb.debian.org/debian
+http://ftp.debian.org/debian

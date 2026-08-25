@@ -1,0 +1,6 @@
+https://mirror.arvancloud.ir/ubuntu
+https://mirror.iranserver.com/ubuntu
+https://ubuntu.mobinhost.com/ubuntu
+https://ubuntu.shatel.ir/ubuntu
+https://ir.ubuntu.sindad.cloud/ubuntu
+http://archive.ubuntu.com/ubuntu

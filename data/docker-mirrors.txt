@@ -1,0 +1,9 @@
+https://docker.arvancloud.ir
+https://docker.iranserver.com
+https://registry.docker.ir
+https://docker.hamdocker.ir
+https://docker.liara.ir
+https://docker.parspack.com
+https://docker.chabokan.net
+https://mirror.gcr.io
+https://docker.m.daocloud.io
